@@ -1,2 +1,23 @@
 services:
-  
+  backend:
+    build: .
+    environment:
+      IMAGES_DIR: /images
+      LOGS_DIR: /logs
+      TZ: Europe/Kyiv
+    volumes:
+      - ./images:/images
+      - ./logs:/logs
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.29-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./images:/images:ro
+      - ./frontend:/frontend:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
