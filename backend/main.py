@@ -5,10 +5,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import config
 import handlers
+import db
 
 ROUTES = {
     ("GET", "/api/health"): handlers.health,
     ("POST", "/api/upload"): handlers.upload,
+	("GET", "/api/images"): handlers.list_images,
 }
 
 
@@ -42,14 +44,6 @@ class Handler(BaseHTTPRequestHandler):
 		self.end_headers()
 		self.wfile.write(body)
 
-	# def send_html(self, html: str, status: int = 200):
-	# 	body = html.encode("utf-8")
-	# 	self.send_response(status)
-	# 	self.send_header("Content-Type", "text/html; charset=utf-8")
-	# 	self.send_header("Content-Length", str(len(body)))
-	# 	self.end_headers()
-	# 	self.wfile.write(body)
-
 
 def setup_logging():
 	config.LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -64,6 +58,7 @@ def setup_logging():
 def main():
 	setup_logging()
 	config.IMAGES_DIR.mkdir(exist_ok=True, parents=True)
+	db.wait_for_db()
 	server = ThreadingHTTPServer((config.HOST, config.PORT), Handler)
 	logging.info(f"Сервер запущено на {config.HOST}:{config.PORT}")
 

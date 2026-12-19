@@ -14,3 +14,13 @@ LOG_FILE = LOGS_DIR / "app.log"
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "gif"}
+
+DB = {
+	"host": os.getenv("POSTGRES_HOST", "postgres"),
+	"port": int(os.getenv("POSTGRES_PORT", "5432")),
+	"dbname": os.getenv("POSTGRES_DB", "images_db"),
+	"user": os.getenv("POSTGRES_USER", "postgres"),
+	"password": os.getenv("POSTGRES_PASSWORD", "postgres"),
+
+}
+PER_PAGE = 5
