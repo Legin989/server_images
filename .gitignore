@@ -7,8 +7,11 @@ __pycache__/
 *.so
 
 # Ігнорувати все всередині папок logs та images
-logs/*
-images/*
+logs/
+images/
+
+backups/*.sql
+
 
 # Але не ігнорувати самі файли .gitkeep, щоб папки збереглися в Git
 !logs/.gitkeep
